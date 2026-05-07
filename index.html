@@ -1,0 +1,273 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Morning Sukeerthi 🌸</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --sakura-pink: #ffb7c5;
+            --sakura-dark: #f08080;
+            --bg-cream: #fffaf0;
+            --gold: #d4af37;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(circle at 20% 20%, #ffe4e1 0%, transparent 40%),
+                              radial-gradient(circle at 80% 80%, #fff0f5 0%, transparent 40%);
+            overflow: hidden;
+            touch-action: manipulation;
+            font-family: 'Times New Roman', serif;
+        }
+
+        /* Sakura Petal Background Animation */
+        .petal {
+            position: absolute;
+            background-color: var(--sakura-pink);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translate(0, -10%) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translate(100px, 110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .envelope-wrapper {
+            perspective: 1200px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: #fff;
+            box-shadow: 0 15px 35px rgba(255, 183, 197, 0.3);
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            border: 2px solid #fff5f5;
+        }
+
+        /* Washi Paper Texture feel */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/p6.png');
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .envelope.open {
+            transform: translateY(120px) rotateX(-10deg);
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fffafa;
+            clip-path: polygon(0 0, 50% 60%, 100% 0);
+            transition: transform 0.6s ease;
+            transform-origin: top;
+            z-index: 3;
+            border-top: 3px solid var(--sakura-pink);
+            display: flex;
+            justify-content: center;
+        }
+
+        .flap-seal {
+            position: absolute;
+            top: 20%;
+            font-size: 24px;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            right: 10px;
+            height: 200px;
+            background: white;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s;
+            z-index: 2;
+            box-shadow: 0 -5px 20px rgba(255, 183, 197, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #fff0f0;
+            border-radius: 2px;
+        }
+
+        .envelope.open .letter {
+            transform: translateY(-160px);
+        }
+
+        /* Butterfly & Blossom Animation Elements */
+        .pop-element {
+            position: absolute;
+            pointer-events: none;
+            z-index: 20;
+            opacity: 0;
+            font-size: 20px;
+        }
+
+        @keyframes pop-out {
+            0% { transform: translate(0, 0) scale(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--tr)); opacity: 0; }
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: 40px;
+            color: var(--sakura-dark);
+            font-family: 'Segoe UI', sans-serif;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .sakura-text {
+            color: var(--sakura-dark);
+            font-family: 'Georgia', serif;
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <!-- Constant Falling Petals -->
+    <div id="petal-container"></div>
+
+    <div class="envelope-wrapper" id="wrapper" onclick="openEnvelope()">
+        <div class="envelope" id="envelope">
+            <div class="flap">
+                <span class="flap-seal">🌸</span>
+            </div>
+            <div class="letter">
+                <span class="text-xs uppercase tracking-widest text-pink-300 mb-1">Ohayou Gozaimasu</span>
+                <h2 class="text-3xl sakura-text font-bold mb-2">Good Morning</h2>
+                <div class="h-0.5 w-16 bg-pink-100 mb-4"></div>
+                <p class="text-gray-500 italic text-sm">May your day bloom with joy,</p>
+                <p class="text-2xl mt-2 font-serif text-pink-700">Sukeerthi</p>
+                <div class="mt-4 flex gap-2">
+                    <span>🌸</span>
+                    <span class="animate-bounce">🦋</span>
+                    <span>🌸</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="instruction" id="hint">Tap to open the blossom 🌸</div>
+
+    <script>
+        let isOpen = false;
+
+        // Create constant background petals
+        function createBackgroundPetal() {
+            const container = document.getElementById('petal-container');
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            
+            const size = Math.random() * 10 + 5;
+            const left = Math.random() * 100;
+            const duration = Math.random() * 5 + 5;
+            const delay = Math.random() * 5;
+            
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size * 1.2}px`;
+            petal.style.left = `${left}%`;
+            petal.style.animationDuration = `${duration}s`;
+            petal.style.animationDelay = `-${delay}s`;
+            
+            container.appendChild(petal);
+            
+            // Remove after animation to save memory
+            setTimeout(() => petal.remove(), (duration + delay) * 1000);
+        }
+
+        // Initialize background
+        for(let i = 0; i < 20; i++) {
+            createBackgroundPetal();
+        }
+        setInterval(createBackgroundPetal, 400);
+
+        function createPopElement(emoji) {
+            const container = document.body;
+            const el = document.createElement('div');
+            el.className = 'pop-element';
+            el.innerText = emoji;
+            
+            const tx = (Math.random() - 0.5) * 500;
+            const ty = -200 - Math.random() * 400;
+            const tr = (Math.random() - 0.5) * 720;
+            
+            el.style.setProperty('--tx', `${tx}px`);
+            el.style.setProperty('--ty', `${ty}px`);
+            el.style.setProperty('--tr', `${tr}deg`);
+            
+            el.style.left = '50%';
+            el.style.top = '50%';
+            
+            el.style.animation = `pop-out ${2 + Math.random() * 2}s cubic-bezier(0.1, 0.5, 0.3, 1) forwards`;
+            
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 4000);
+        }
+
+        function openEnvelope() {
+            if (isOpen) return;
+            isOpen = true;
+            
+            const env = document.getElementById('envelope');
+            const hint = document.getElementById('hint');
+            
+            env.classList.add('open');
+            hint.style.display = 'none';
+            
+            // Burst of butterflies and blossoms
+            const emojis = ['🦋', '🌸', '✨', '🦋', '🌸'];
+            for(let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+                    createPopElement(randomEmoji);
+                }, i * 60);
+            }
+            
+            // Gentle ambient pops
+            setInterval(() => {
+                if(isOpen) createPopElement(Math.random() > 0.5 ? '🦋' : '🌸');
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
+
+```
